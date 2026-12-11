@@ -1,0 +1,86 @@
+solid OpenSCAD_Model
+  facet normal -1 0 0
+    outer loop
+      vertex 0 -9.15527e-06 2.80001
+      vertex 0 10.6189 2.80001
+      vertex 0 -9.15527e-06 -9.15527e-06
+    endloop
+  endfacet
+  facet normal -1 0 -0
+    outer loop
+      vertex 0 10.6189 2.80001
+      vertex 0 11.3825 -9.15527e-06
+      vertex 0 -9.15527e-06 -9.15527e-06
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 30 -9.15527e-06 -9.15527e-06
+      vertex 30 10.6189 2.80001
+      vertex 30 -9.15527e-06 2.80001
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 30 -9.15527e-06 -9.15527e-06
+      vertex 30 11.3825 -9.15527e-06
+      vertex 30 10.6189 2.80001
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0 -9.15527e-06 2.80001
+      vertex 30 10.6189 2.80001
+      vertex 0 10.6189 2.80001
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 0 -9.15527e-06 2.80001
+      vertex 30 -9.15527e-06 2.80001
+      vertex 30 10.6189 2.80001
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 0 -9.15527e-06 -9.15527e-06
+      vertex 30 -9.15527e-06 2.80001
+      vertex 0 -9.15527e-06 2.80001
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 0 -9.15527e-06 -9.15527e-06
+      vertex 30 -9.15527e-06 -9.15527e-06
+      vertex 30 -9.15527e-06 2.80001
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 0 11.3825 -9.15527e-06
+      vertex 30 -9.15527e-06 -9.15527e-06
+      vertex 0 -9.15527e-06 -9.15527e-06
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 0 11.3825 -9.15527e-06
+      vertex 30 11.3825 -9.15527e-06
+      vertex 30 -9.15527e-06 -9.15527e-06
+    endloop
+  endfacet
+  facet normal 0 0.964767 0.263104
+    outer loop
+      vertex 0 10.6189 2.80001
+      vertex 30 11.3825 -9.15527e-06
+      vertex 0 11.3825 -9.15527e-06
+    endloop
+  endfacet
+  facet normal -0 0.964767 0.263104
+    outer loop
+      vertex 0 10.6189 2.80001
+      vertex 30 10.6189 2.80001
+      vertex 30 11.3825 -9.15527e-06
+    endloop
+  endfacet
+endsolid OpenSCAD_Model

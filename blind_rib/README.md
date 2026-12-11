@@ -1,0 +1,62 @@
+# Modular roman blind rib with press-in magnets
+
+A printable replacement for the plastic ribs in IKEA RINGBLOMMA roman blinds (630, 832 and 1190 mm ribs). The originals break at the clip openings, and then the magnets fall out. This version has **no clip and no slot**. Each 10 x 3 mm round magnet presses into an open round pocket in a solid section of the rib, with a drop of glue. No print pause needed.
+
+## How it goes together
+
+Each rib is printed in segments that fit a 220 mm bed, joined with 30 mm couplers that slide inside the hollow bar. Push-fit; add a drop of CA glue if loose. End segments are the same part for both ends (flip one around), with the magnet centred 149.25 mm from the rib end, the same spot as the original (the original opening starts 142 mm from the end and is 14.5 mm long).
+
+| Rib | Print per rib | Files |
+|---|---|---|
+| 630 mm | 2 ends (210) + 1 middle (210) + 2 couplers | `rib_630/` |
+| 832 mm | 2 ends (208) + 2 middles (208) + 3 couplers | `rib_832/` |
+| 1190 mm | 2 ends (200) + 4 middles (158) + 1 centre-magnet middle (158) + 6 couplers | `rib_1190/` |
+
+The 1190 mm rib needs 7 segments: 5 won't reach on a 220 mm bed, and with 6 a joint would land right on the centre magnet. The centre-magnet segment goes in the middle of the rib (4th of 7), which puts its magnet at 595 mm.
+
+`rib_coupler.stl` is the same for every size.
+
+The outside matches the original: 5.5 mm thick, 14.5 mm on one side and 13.0 mm on the other, flat face opposite the slanted face. Walls are 1.2 mm instead of 1.0 mm for a bit more strength. The inside is 0.4 mm smaller, which doesn't matter because nothing goes in it now except the couplers.
+
+The pocket is 10.3 mm wide and 3.1 mm deep, on the 13.0 mm side of the rib (the face that's on top when printing). It's surrounded by a 20 mm solid section, with 2.4 mm of plastic behind the magnet.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `blind_rib.scad` | Parametric OpenSCAD source (all sizes) |
+| `rib_test.stl` | 50 mm fit-test piece with one magnet pocket, plus a coupler |
+| `rib_coupler.stl` | Coupler, same for every size |
+| `rib_630/`, `rib_832/`, `rib_1190/` | End, middle (and for 1190, centre-magnet) segments |
+
+## Printing (PETG)
+
+- STLs are already lying on the 14.5 mm face. No supports.
+- **Magnets go in after printing:** put a small drop of CA glue (superglue) or epoxy in the pocket and press the magnet in flush. Wipe off any squeeze-out.
+- **Magnet orientation matters.** Put every magnet in the same way up (mark the outward face of a stack with a marker and always place the marked face out). Before your first full rib, check against an old rib pair which way they need to face so neighbouring ribs attract. Glue one, test it against an old rib, then do the rest.
+- The top wall bridges about 11 mm over the hollow inside. PETG handles that fine; the inner surface doesn't need to be pretty.
+
+## Test first
+
+`rib_test.stl` is a 50 mm piece with one magnet pocket and open ends, plus one coupler. Print it to check:
+
+1. The magnet presses in snugly and sits flush (`mag_clear_d`, default 0.3 mm; `pocket_depth`, default 3.1 mm).
+2. The coupler slides in snugly (`coupler_clear`, default 0.15 mm per side).
+3. The cross-section matches an old rib and slides into the fabric pocket.
+
+## Adjusting
+
+Open `blind_rib.scad` in OpenSCAD, change parameters at the top (or use Window > Customizer), set `size` to 630, 832 or 1190 (or 0 for a custom length) and `part` to `end`, `middle`, `center`, `coupler`, `test` or `assembly`, then render (F6) and export (F7).
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `size` | 832 | 630, 832 or 1190 preset, or 0 to use the `custom_` settings |
+| `custom_len`, `custom_n_seg`, `custom_end_len`, `custom_center_magnet` | | For other rib lengths. The file warns you if a segment won't fit the bed or a coupler would hit a magnet. |
+| `magnet_from_end` | 149.25 | Magnet centre from the rib end |
+| `wall` | 1.2 | Wall thickness |
+| `mag_d`, `mag_t` | 10, 3 | Magnet size |
+| `mag_clear_d` | 0.3 | Extra pocket diameter |
+| `pocket_depth` | 3.1 | Pocket depth |
+| `pocket_y` | 6.4 | Magnet centre from the flat face |
+| `coupler_len` | 30 | Coupler length |
+| `coupler_clear` | 0.15 | Coupler gap per side |

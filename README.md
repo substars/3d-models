@@ -8,6 +8,7 @@ This repository contains 3D-printable models, OpenSCAD sources, and generated pr
 |---|---|---|
 | [ROG Bulwark Dock Shim](ally_bulwark_shim/) | Shim that lets the 2023 ROG Ally stand upright in the ROG Bulwark Dock. | [OpenSCAD](ally_bulwark_shim/ally_bulwark_shim.scad) |
 | [IVANKY Lav Mic Clip](lav_mic_clip/) | Replacement spring clip for the IVANKY lavalier microphone. | [OpenSCAD](lav_mic_clip/lav_mic_clip_pin.scad) |
+| [Roman Blind Rib](blind_rib/) | Modular replacement rib with press-in round magnets for IKEA RINGBLOMMA roman blinds (630, 832 and 1190 mm). | [OpenSCAD](blind_rib/blind_rib.scad) |
 
 ## Repository layout
 
