@@ -25,6 +25,7 @@ The pocket is 10.3 mm wide and 0.1 mm deeper than the magnet (3.1 mm for 3 mm ma
 | File | What it is |
 |---|---|
 | `blind_rib.scad` | Parametric OpenSCAD source (all sizes) |
+| `Makefile` | Rebuilds the STLs from the command line |
 | `rib_test.stl` | 50 mm fit-test piece with one magnet pocket, plus a coupler |
 | `rib_coupler.stl` | Coupler, same for every size |
 | `rib_630/`, `rib_832/`, `rib_1190/` | end_a, end_b, middle (and for 1190, centre-magnet) segments |
@@ -43,6 +44,19 @@ The pocket is 10.3 mm wide and 0.1 mm deeper than the magnet (3.1 mm for 3 mm ma
 1. The magnet presses in snugly and sits flush (`mag_clear_d`, default 0.3 mm; `pocket_extra`, default 0.1 mm).
 2. The coupler slides in snugly (`coupler_clear`, default 0.15 mm per side).
 3. The cross-section matches an old rib and slides into the fabric pocket.
+
+## Building from the command line
+
+From this folder, with OpenSCAD installed (the Makefile finds `openscad` on your PATH, or the macOS app in /Applications):
+
+```sh
+make              # all three sizes, plus the coupler and test piece
+make 832          # one size: 630, 832 or 1190 (also rebuilds the coupler and test piece)
+make MAG_T=2 -B   # pockets for 10 x 2 mm magnets (-B forces a rebuild of existing files)
+make clean        # delete the generated STLs
+```
+
+Files only rebuild when `blind_rib.scad` has changed, so add `-B` whenever you change `MAG_T`. Use `make -j4` to build several parts at once.
 
 ## Adjusting
 
