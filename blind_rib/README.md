@@ -18,7 +18,7 @@ The 1190 mm rib needs 7 segments: 5 won't reach on a 220 mm bed, and with 6 a jo
 
 The outside matches the original: 5.5 mm thick, 14.5 mm on one side and 13.0 mm on the other, flat face opposite the slanted face. Walls are 1.2 mm instead of 1.0 mm for a bit more strength. The inside is 0.4 mm smaller, which doesn't matter because nothing goes in it now except the couplers.
 
-The pocket is 10.3 mm wide and 3.1 mm deep, on the 13.0 mm side of the rib (the face that's on top when printing). It's surrounded by a 20 mm solid section, with 2.4 mm of plastic behind the magnet.
+The pocket is 10.3 mm wide and 0.1 mm deeper than the magnet (3.1 mm for 3 mm magnets), on the 13.0 mm side of the rib (the face that's on top when printing). It's surrounded by a 20 mm solid section, with 2.4 mm of plastic behind a 3 mm magnet.
 
 ## Files
 
