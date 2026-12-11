@@ -40,7 +40,7 @@ The pocket is 10.3 mm wide and 3.1 mm deep, on the 13.0 mm side of the rib (the 
 
 `rib_test.stl` is a 50 mm piece with one magnet pocket and open ends, plus one coupler. Print it to check:
 
-1. The magnet presses in snugly and sits flush (`mag_clear_d`, default 0.3 mm; `pocket_depth`, default 3.1 mm).
+1. The magnet presses in snugly and sits flush (`mag_clear_d`, default 0.3 mm; `pocket_extra`, default 0.1 mm).
 2. The coupler slides in snugly (`coupler_clear`, default 0.15 mm per side).
 3. The cross-section matches an old rib and slides into the fabric pocket.
 
@@ -54,9 +54,9 @@ Open `blind_rib.scad` in OpenSCAD, change parameters at the top (or use Window >
 | `custom_len`, `custom_n_seg`, `custom_end_len`, `custom_center_magnet` | | For other rib lengths. The file warns you if a segment won't fit the bed or a coupler would hit a magnet. |
 | `magnet_from_end` | 149.25 | Magnet centre from the rib end |
 | `wall` | 1.2 | Wall thickness |
-| `mag_d`, `mag_t` | 10, 3 | Magnet size |
+| `mag_d`, `mag_t` | 10, 3 | Magnet size. Pocket depth follows `mag_t`, so set it to 2 for 10 x 2 mm magnets. |
 | `mag_clear_d` | 0.3 | Extra pocket diameter |
-| `pocket_depth` | 3.1 | Pocket depth |
+| `pocket_extra` | 0.1 | How far the magnet sits below the surface |
 | `pocket_y` | 6.4 | Magnet centre from the flat face |
 | `coupler_len` | 30 | Coupler length |
 | `coupler_clear` | 0.15 | Coupler gap per side |

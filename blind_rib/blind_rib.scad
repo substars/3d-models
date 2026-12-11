@@ -38,9 +38,9 @@ mid_len = (rib_len - 2*end_len) / (n_seg - 2);
 
 /* [Magnet pocket] */
 mag_d = 10.0;
-mag_t = 3.0;
+mag_t = 3.0;          // magnet thickness: 3 or 2 (pocket depth follows it)
 mag_clear_d = 0.3;    // diameter clearance: 0.3 = snug press fit + glue
-pocket_depth = 3.1;   // magnet sits 0.1 mm below the surface
+pocket_extra = 0.1;   // magnet sits this far below the surface
 pocket_y = 6.4;       // magnet centre measured from the flat face
 block_len = 20;       // solid section around the magnet
 
@@ -51,6 +51,7 @@ coupler_clear = 0.15; // per side; raise if couplers are too tight
 $fn = 96;
 
 pocket_d = mag_d + mag_clear_d;
+pocket_depth = mag_t + pocket_extra;
 
 // 2D section, (Y, Z): flat face at Y=0, slanted face opposite it, bed face at Z=0
 module section_outer() {
