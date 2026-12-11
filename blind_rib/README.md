@@ -4,13 +4,13 @@ A printable replacement for the plastic ribs in IKEA RINGBLOMMA roman blinds (63
 
 ## How it goes together
 
-Each rib is printed in segments that fit a 220 mm bed, joined with 30 mm couplers that slide inside the hollow bar. Push-fit; add a drop of CA glue if loose. End segments are the same part for both ends (flip one around), with the magnet centred 149.25 mm from the rib end, the same spot as the original (the original opening starts 142 mm from the end and is 14.5 mm long).
+Each rib is printed in segments that fit a 220 mm bed, joined with 30 mm couplers that slide inside the hollow bar. Push-fit; add a drop of CA glue if loose. There are two end parts, `end_a` and `end_b`, which are mirror images. The rib section isn't symmetric, so one end flipped around wouldn't line up with the rest. Each end has its magnet centred 149.25 mm from the rib end, the same spot as the original (the original opening starts 142 mm from the end and is 14.5 mm long).
 
 | Rib | Print per rib | Files |
 |---|---|---|
-| 630 mm | 2 ends (210) + 1 middle (210) + 2 couplers | `rib_630/` |
-| 832 mm | 2 ends (208) + 2 middles (208) + 3 couplers | `rib_832/` |
-| 1190 mm | 2 ends (200) + 4 middles (158) + 1 centre-magnet middle (158) + 6 couplers | `rib_1190/` |
+| 630 mm | end_a + end_b (210) + 1 middle (210) + 2 couplers | `rib_630/` |
+| 832 mm | end_a + end_b (208) + 2 middles (208) + 3 couplers | `rib_832/` |
+| 1190 mm | end_a + end_b (200) + 4 middles (158) + 1 centre-magnet middle (158) + 6 couplers | `rib_1190/` |
 
 The 1190 mm rib needs 7 segments: 5 won't reach on a 220 mm bed, and with 6 a joint would land right on the centre magnet. The centre-magnet segment goes in the middle of the rib (4th of 7), which puts its magnet at 595 mm.
 
@@ -27,7 +27,7 @@ The pocket is 10.3 mm wide and 3.1 mm deep, on the 13.0 mm side of the rib (the 
 | `blind_rib.scad` | Parametric OpenSCAD source (all sizes) |
 | `rib_test.stl` | 50 mm fit-test piece with one magnet pocket, plus a coupler |
 | `rib_coupler.stl` | Coupler, same for every size |
-| `rib_630/`, `rib_832/`, `rib_1190/` | End, middle (and for 1190, centre-magnet) segments |
+| `rib_630/`, `rib_832/`, `rib_1190/` | end_a, end_b, middle (and for 1190, centre-magnet) segments |
 
 ## Printing (PETG)
 
@@ -46,7 +46,7 @@ The pocket is 10.3 mm wide and 3.1 mm deep, on the 13.0 mm side of the rib (the 
 
 ## Adjusting
 
-Open `blind_rib.scad` in OpenSCAD, change parameters at the top (or use Window > Customizer), set `size` to 630, 832 or 1190 (or 0 for a custom length) and `part` to `end`, `middle`, `center`, `coupler`, `test` or `assembly`, then render (F6) and export (F7).
+Open `blind_rib.scad` in OpenSCAD, change parameters at the top (or use Window > Customizer), set `size` to 630, 832 or 1190 (or 0 for a custom length) and `part` to `end_a`, `end_b`, `middle`, `center`, `coupler`, `test` or `assembly`, then render (F6) and export (F7).
 
 | Parameter | Default | What it does |
 |---|---|---|

@@ -3,7 +3,7 @@
 // X = along the rib, Y = rib height (0 = flat face), Z = rib thickness.
 
 /* [What to render] */
-part = "end"; // [end, middle, center, coupler, test, assembly]
+part = "end_a"; // [end_a, end_b, middle, center, coupler, test, assembly]
 size = 832;   // [630, 832, 1190, 0:custom]
 
 /* [Rib section] */
@@ -118,7 +118,11 @@ module test_piece() {
     }
 }
 
-if (part == "end") end_segment();
+// end_b is the mirror image of end_a: the section is not symmetric, so a flipped end_a would not line up.
+module end_segment_b() { translate([end_len,0,0]) mirror([1,0,0]) end_segment(); }
+
+if (part == "end_a") end_segment();
+else if (part == "end_b") end_segment_b();
 else if (part == "middle") middle_segment();
 else if (part == "center") center_segment();
 else if (part == "coupler") coupler();
@@ -131,7 +135,7 @@ else if (part == "assembly") {
     end_segment();
     for (i=[1:n_seg-2]) translate([end_len + (i-1)*mid_len,0,0])
         if (center_magnet && i == mid_index) center_segment(); else middle_segment();
-    translate([rib_len,0,0]) mirror([1,0,0]) end_segment();
+    translate([rib_len - end_len,0,0]) end_segment_b();
     c = wall + coupler_clear;
     for (i=[1:n_seg-1]) color("orange")
         translate([end_len + (i-1)*mid_len - coupler_len/2, c, c]) coupler();
